@@ -1,5 +1,20 @@
 # 🎙️ Voice-Based Generative AI Assistant
 
+## Team and demo
+
+This is a Tinos interns team project. Muflih contributed application files, configuration, and documentation. The repository includes the team presentation and a local Flask demo.
+
+```mermaid
+flowchart LR
+    Voice[Voice input] --> Flask[Flask application]
+    Flask --> STT[Whisper transcription]
+    STT --> LLM[Gemini response]
+    LLM --> Speech[Text-to-speech playback]
+    LLM --> DB[(SQLite chat history)]
+```
+
+Use the local setup below with test credentials stored outside version control. Start the Flask app, submit a short non-sensitive prompt, play the response, and check the local conversation history. The application depends on its configured speech and model services. Use the team repository for source and credit.
+
 <div align="center">
 
 ![Voice Assistant](https://img.shields.io/badge/Voice%20Enabled-AI%20Chatbot-blue?style=for-the-badge&logo=openai)
@@ -137,7 +152,7 @@ Make sure you have installed:
 
 #### **Step 1: Clone the Repository**
 ```bash
-git clone https://github.com/muhammedmuflih/Voice-Based-Generative-AI-Assistant.git
+git clone https://github.com/tinos-interns-projects/Voice-Based-Generative-AI-Assistant.git
 cd Voice-Based-Generative-AI-Assistant
 ```
 
