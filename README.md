@@ -8,9 +8,11 @@ This is a Tinos interns team project. Muflih contributed application files, conf
 flowchart LR
     Voice[Voice input] --> Flask[Flask application]
     Flask --> STT[Whisper transcription]
-    STT --> LLM[Gemini response]
-    LLM --> Speech[Text-to-speech playback]
-    LLM --> DB[(SQLite chat history)]
+    STT -->|Transcribed text| Flask
+    Flask --> LLM[Gemini response]
+    LLM -->|Response text| Flask
+    Flask --> DB[(SQLite chat history)]
+    Flask --> Browser[Browser speech playback]
 ```
 
 Use the local setup below with test credentials stored outside version control. Start the Flask app, submit a short non-sensitive prompt, play the response, and check the local conversation history. The application depends on its configured speech and model services. Use the team repository for source and credit.
@@ -78,7 +80,7 @@ This intelligent assistant combines **three powerful technologies**:
 
 1. **🎵 OpenAI Whisper** - Converts your voice to text with high accuracy
 2. **🤖 Google Gemini** - Generates intelligent, contextual responses  
-3. **🔊 Text-to-Speech (pyttsx3)** - Speaks responses back to you naturally
+3. **Text-to-speech** - The browser reads the response aloud.
 4. **💾 SQLite Database** - Saves all conversations for later review
 
 **Perfect for:**
@@ -129,7 +131,7 @@ Voice-Based-Generative-AI-Assistant/
 | **Framework** | Flask | Web server & routing |
 | **AI/ML** | Google Gemini API | Intelligent responses |
 | **Speech Recognition** | OpenAI Whisper | Voice-to-text conversion |
-| **Text-to-Speech** | pyttsx3 | Audio output |
+| **Text-to-Speech** | Browser Speech Synthesis API | Reads responses aloud |
 | **Database** | SQLite | Chat history storage |
 | **Session Management** | Flask-Session | User session handling |
 | **Deployment** | Gunicorn | Production server |
@@ -526,7 +528,7 @@ Having issues? Need help?
 
 ## 📜 License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+Contact the repository maintainers for licensing terms.
 
 You are free to:
 - ✅ Use commercially
